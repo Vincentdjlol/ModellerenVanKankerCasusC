@@ -15,6 +15,7 @@ def get_pairs(tokens):
 
     return pairs
 
+
 def train_bpe(text, vocab_size=300, min_frequency=2):
     """
     Bepaalt een Byte Pair Encoding op basis van een tekst.
@@ -56,3 +57,49 @@ def train_bpe(text, vocab_size=300, min_frequency=2):
         tokens = new_tokens
 
     return merges
+
+
+def apply_bpe_encoding(text, merges):
+    """
+    Past een bestaande BPE-encoding toe op een tekst.
+    Geeft een lijst met tokens terug.
+    """
+    tokens = list(text)
+
+    for pair, new_token in merges:
+        pair = tuple(pair)
+
+        i = 0
+        new_tokens = []
+
+        while i < len(tokens):
+            if i < len(tokens) - 1 and (tokens[i], tokens[i + 1]) == pair:
+                new_tokens.append(new_token)
+                i += 2
+                continue
+
+            new_tokens.append(tokens[i])
+            i += 1
+
+        tokens = new_tokens
+
+    return tokens
+
+
+def decode_bpe(tokens, merges):
+    """
+    Zet BPE-tokens terug om naar leesbare tekst.
+    """
+    for pair, new_token in reversed(merges):
+        pair = tuple(pair)
+        decoded_tokens = []
+
+        for token in tokens:
+            if token == new_token:
+                decoded_tokens.extend(pair)
+            else:
+                decoded_tokens.append(token)
+
+        tokens = decoded_tokens
+
+    return "".join(tokens)
