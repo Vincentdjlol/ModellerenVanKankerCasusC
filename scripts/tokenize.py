@@ -68,19 +68,21 @@ def main():
     """
     main die alles aanroept
     """
-    parser = argparse.ArgumentParser(description = "Lees een tekstbestand in en maak een BPE-encoding")
+    parser = argparse.ArgumentParser(
+        description="Lees een tekstbestand in en maak een BPE-encoding"
+    )
 
-    parser.add_argument("input", help = "Het pad naar het tekstbestand")
-    parser.add_argument("--train", required = True, help = "Bestand waarin de BPE-encoding wordt opgeslagen")
-    parser.add_argument("--vocab-size", type = int, default = 300, help = "Maximaal aantal verschillende tokens met default 300")
-    parser.add_argument("--min-frequency", type = int, default = 2, help = "Minimaal aantal voorkomens van een paar met default 2")
-    parser.add_argument("--output", required=True, help="Bestand waarin de tokens worden opgeslagen")
+    parser.add_argument("input", help="Het pad naar het tekstbestand")
+    parser.add_argument("--train", required=True, help="Bestand waarin de BPE-encoding wordt opgeslagen")
+    parser.add_argument("--vocab-size", type=int, default=300, help="Maximaal aantal verschillende tokens")
+    parser.add_argument("--min-frequency", type=int, default=2, help="Minimaal aantal voorkomens van een paar")
+    parser.add_argument("--output", required=True, help="Bestand waarin de uitvoer wordt opgeslagen")
     parser.add_argument("--decode", action="store_true", help="Decodeer een .tok-bestand")
 
     args = parser.parse_args()
-    encoding = load_encoding(args.train)
 
     if args.decode:
+        encoding = load_encoding(args.train)
         tokens = load_tokens(args.input)
         text = decode_bpe(tokens, encoding["merges"])
         save_text(text, args.output)
