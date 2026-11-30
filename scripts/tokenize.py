@@ -7,7 +7,7 @@ def read_text(input_file):
     Leest een tekstbestand in en geeft de inhoud terug.
     """
 
-    with open(input_file, "r") as file:
+    with open(input_file, "r", encoding = "utf-8") as file:
         text = file.read()
 
     return text
@@ -20,7 +20,7 @@ def save_encoding(merges, output_file):
 
     encoding = {"merges": merges}
 
-    with open(output_file, "w") as file:
+    with open(output_file, "w",encoding = "utf-8") as file:
         json.dump(encoding, file)
 
 def main():
