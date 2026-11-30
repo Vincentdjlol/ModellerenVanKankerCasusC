@@ -2,6 +2,7 @@ import json
 import argparse
 from nlp import train_bpe
 
+
 def read_text(input_file):
     """
     Leest een tekstbestand in en geeft de inhoud terug.
@@ -13,7 +14,30 @@ def read_text(input_file):
     return text
 
 
-def save_encoding(merges, output_file):
+def make_parser():
+    """
+    Maakt de command-lineargumenten aan.
+    """
+
+    parser = argparse.ArgumentParser(description="Lees een tekstbestand in en maak een BPE-encoding.")
+    parser.add_argument("input", help="Het tekstbestand dat gecodeerd moet worden")
+    parser.add_argument("--train", required=True, help="Bestand waarin de encoding wordt opgeslagen")
+    parser.add_argument("--vocab-size", type=int, default=300, help="Maximaal aantal tokens")
+    parser.add_argument("--min-frequency", type=int, default=2, help="Minimale frequentie van een paar")
+
+    return parser
+
+
+def make_encoding(input_file, vocab_size, min_frequency):
+    """
+    Leest het tekstbestand in en maakt de BPE-encoding.
+    """
+    text = read_text(input_file)
+    merges = train_bpe(text, vocab_size = vocab_size, min_frequency = min_frequency)
+    return merges
+
+
+def write_encoding(merges, output_file):
     """
     Slaat de gemaakte BPE encoding op in een bestand.
     """
@@ -23,23 +47,16 @@ def save_encoding(merges, output_file):
     with open(output_file, "w",encoding = "utf-8") as file:
         json.dump(encoding, file)
 
+
 def main():
     """
     main die alles aanroept
     """
-    parser = argparse.ArgumentParser(description = "Lees een tekstbestand in en maak een BPE-encoding")
-    parser.add_argument("input", help = "Het pad naar het tekstbestand")
-    parser.add_argument("--train", required = True, help = "Bestand waarin de BPE-encoding wordt opgeslagen")
-    parser.add_argument("--vocab-size", type = int, default = 300, help = "Maximaal aantal verschillende tokens met default 300")
-    parser.add_argument("--min-frequency", type = int, default = 2, help = "Minimaal aantal voorkomens van een paar met default 2")
-
+    parser = make_parser()
     args = parser.parse_args()
-    text = read_text(args.input)
-    merges = train_bpe(text, vocab_size = args.vocab_size, min_frequency = args.min_frequency)
-    save_encoding(merges, args.train)
+    merges = make_encoding(args.input, args.vocab_size, args.min_frequency)
+    write_encoding(merges, args.train)
 
-    print("Encoding opgeslagen:", args.train)
-    print("Aantal verschillende tokens:", 256 + len(merges))
 
 if __name__ == "__main__":
     main()
