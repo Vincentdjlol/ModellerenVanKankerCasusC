@@ -1,6 +1,6 @@
 def get_pairs(tokens):
     """
-    Telt hoe vaak ieder aangrenzend paar voorkomt.
+    Telt hoe vaak elke opeenvolgende token voorkomt.
     """
 
     pairs = {}
@@ -20,8 +20,8 @@ def train_bpe(text, vocab_size=300, min_frequency=2):
     Bepaalt een Byte Pair Encoding op basis van een tekst.
 
     Input:
-    vocab_size: maximaal aantal verschillende tokens.
-    min_frequency: minimaal aantal voorkomens om een paar samen te voegen.
+    vocab_size: maximaal aantal verschillende tokens
+    min_frequency: minimaal aantal voorkomens om een paar samen te voegen
     """
 
     tokens = list(text)
@@ -34,7 +34,7 @@ def train_bpe(text, vocab_size=300, min_frequency=2):
         if len(pairs) == 0:
             break
 
-        best_pair = max(pairs, key=pairs.get)
+        best_pair = max(pairs, key = pairs.get)
         if pairs[best_pair] < min_frequency:
             break
 

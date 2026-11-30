@@ -24,6 +24,9 @@ def save_encoding(merges, output_file):
         json.dump(encoding, file)
 
 def main():
+    """
+    main die alles aanroept
+    """
     parser = argparse.ArgumentParser(description = "Lees een tekstbestand in en maak een BPE-encoding")
     parser.add_argument("input", help = "Het pad naar het tekstbestand")
     parser.add_argument("--train", required = True, help = "Bestand waarin de BPE-encoding wordt opgeslagen")
