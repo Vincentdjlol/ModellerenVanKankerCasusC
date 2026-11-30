@@ -34,7 +34,7 @@ def train_bpe(text, vocab_size=300, min_frequency=2):
         if len(pairs) == 0:
             break
 
-        best_pair = max(pairs, key=pairs.get).
+        best_pair = max(pairs, key=pairs.get)
         if pairs[best_pair] < min_frequency:
             break
 
